@@ -1,0 +1,23 @@
+digraph usecases {
+  rankdir=LR;
+  graph [fontname="Helvetica", label="Functional, abuse, and security use cases", labelloc=t, fontsize=16];
+  node [fontname="Helvetica", fontsize=10];
+  author [label="Author", shape=box];
+  reviewer [label="Reviewer", shape=box];
+  chair [label="Chair", shape=box];
+  subgraph cluster_fr {
+    label="Functional";
+    node [shape=ellipse];
+    UC01 [label="UC-01 Register"];
+    UC02 [label="UC-02 Sign in"];
+    UC03 [label="UC-03 Submit paper"];
+    UC04 [label="UC-04 Update paper"];
+    UC05 [label="UC-05 Assign reviewers"];
+    UC06 [label="UC-06 Submit review"];
+    UC07 [label="UC-07 Record decision"];
+    UC08 [label="UC-08 Read letter"];
+  }
+  author -> UC01; author -> UC02; author -> UC03; author -> UC04; author -> UC08;
+  reviewer -> UC02; reviewer -> UC06;
+  chair -> UC02; chair -> UC05; chair -> UC07;
+}

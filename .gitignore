@@ -1,0 +1,6 @@
+app/secrets/local.properties
+app/secrets/chair-totp.txt
+app/secrets/*.p12
+app/target/
+app/dependency-check-report.*
+**/*.log
