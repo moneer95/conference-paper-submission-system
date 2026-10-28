@@ -1,0 +1,24 @@
+digraph classes {
+  rankdir=TB;
+  graph [fontname="Helvetica", label="Main classes. The GUI does not touch the database.", labelloc=t, fontsize=16];
+  node [shape=box, fontname="Helvetica", fontsize=10];
+  MainWindow -> AccountService;
+  MainWindow -> PaperService;
+  MainWindow -> ReviewService;
+  MainWindow -> DecisionService;
+  AccountService -> Authorizer;
+  PaperService -> Authorizer;
+  ReviewService -> Authorizer;
+  DecisionService -> Authorizer;
+  DecisionService -> AccountService [label="re-authenticate"];
+  Authorizer -> SessionDao;
+  Authorizer -> AuditDao;
+  AccountService -> UserDao;
+  PaperService -> PaperDao;
+  ReviewService -> ReviewDao;
+  UserDao -> AesGcm;
+  PaperDao -> AesGcm;
+  AuditDao -> Digests;
+  AccountService -> PasswordHasher;
+  AccountService -> Totp;
+}

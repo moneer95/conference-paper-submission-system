@@ -1,0 +1,16 @@
+digraph er {
+  rankdir=LR;
+  graph [fontname="Helvetica", label="ConfTrack entity relationship", labelloc=t, fontsize=16];
+  node [shape=box, fontname="Helvetica", fontsize=10];
+  app_user -> user_role;
+  app_user -> paper_author;
+  paper -> paper_author;
+  paper -> assignment;
+  app_user -> assignment [label="reviewer"];
+  paper -> review;
+  app_user -> review [label="reviewer"];
+  paper -> notification_letter;
+  app_user -> session_record;
+  app_user -> audit_log [style=dashed, label="actor"];
+  conference -> paper [style=dashed, label="deadline applies to every paper"];
+}

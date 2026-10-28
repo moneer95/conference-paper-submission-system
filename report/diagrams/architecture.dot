@@ -1,0 +1,30 @@
+digraph architecture {
+  rankdir=TB;
+  graph [fontname="Helvetica", label="ConfTrack layers and trust boundaries", labelloc=t, fontsize=16];
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  subgraph cluster_user {
+    label="Trust boundary: the person at the keyboard";
+    style=dashed;
+    user [label="Author, reviewer, or chair", shape=box];
+  }
+  subgraph cluster_app {
+    label="Trust boundary: ConfTrack process";
+    style=dashed;
+    gui [label="1  Swing GUI\nMainWindow", shape=box];
+    svc [label="2  Services\nAccount, Paper, Review, Decision\nAuthorizer is called here", shape=box];
+    dao [label="3  DAOs\nPreparedStatement only", shape=box];
+    keys [label="4  PKCS12 keystore\nAES-256 and HMAC key\noutside the database", shape=box];
+  }
+  subgraph cluster_db {
+    label="Trust boundary: PostgreSQL";
+    style=dashed;
+    db [label="5  conftrack_app role\ncolumn grants, no DELETE", shape=cylinder];
+  }
+  user -> gui [label="typed fields"];
+  gui -> svc [label="session token"];
+  svc -> dao;
+  svc -> keys [style=dashed, label="encrypt / MAC"];
+  dao -> db [label="JDBC"];
+}

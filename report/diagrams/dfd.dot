@@ -1,0 +1,19 @@
+digraph dfd {
+  rankdir=LR;
+  graph [fontname="Helvetica", label="DFD level 0. Numbered elements are used in the STRIDE table.", labelloc=t, fontsize=16];
+  node [fontname="Helvetica", fontsize=10];
+  P [label="E1 Person", shape=box];
+  G [label="P1 GUI", shape=circle];
+  S [label="P2 Services\n+ Authorizer", shape=circle];
+  D [label="P3 DAOs", shape=circle];
+  DB [label="DS1 PostgreSQL", shape=cylinder];
+  KS [label="DS2 Keystore", shape=cylinder];
+  P -> G [label="DF1 input"];
+  G -> S [label="DF2 call"];
+  S -> D [label="DF3 query"];
+  D -> DB [label="DF4 SQL"];
+  S -> KS [label="DF5 key use"];
+  DB -> D [label="DF6 rows"];
+  S -> G [label="DF7 result"];
+  G -> P [label="DF8 screen"];
+}
