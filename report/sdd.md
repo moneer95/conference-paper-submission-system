@@ -147,7 +147,7 @@ Scores are High = 3, Medium = 2, Low = 1. Total 5 to 15. High means 10 or above.
 
 | ID | Status | Notes |
 | --- | --- | --- |
-| T1–T9, T11, T12 | Mitigated | Countermeasures in section 6.5; executable tests follow in later commits |
+| T1–T9, T11, T12 | Mitigated | Tests named above are implemented in `ConfTrackFlowTest` |
 | T10 | Mitigated for the application role. Accepted for a superuser who also holds the keystore | Owner: both students |
 
 The three threats named in the project brief are T1 (de-anonymization), T4 (late submission), and T3 (reviewing your own paper). T2 is the other direction of de-anonymization.
