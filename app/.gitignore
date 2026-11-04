@@ -1,0 +1,11 @@
+secrets/local.properties
+secrets/chair-totp.txt
+secrets/*.p12
+logs/
+target/
+*.p12
+*.log
+dependency-check-report.html
+dependency-check-report.json
+spotbugsXml.xml
+.spotbugs/
