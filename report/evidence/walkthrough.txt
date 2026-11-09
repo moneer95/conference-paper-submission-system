@@ -1,0 +1,14 @@
+PASS submit paper 5ab1f2c7-fd35-4b4f-ac74-a2909c2c3ba6
+PASS reviewer list is empty before assignment
+PASS author-reviewer submitted 3f83a650-62ce-410c-bf5b-8c244ae19b52
+PASS author-reviewer is refused on their own paper -> A reviewer cannot be an author of that paper.
+PASS chair assigned two reviewers
+PASS reviewer view has no author name
+PASS reviewer submitted a review
+PASS second review submitted
+PASS chair recorded ACCEPT
+PASS review locks after the decision -> Reviews are locked after the decision.
+PASS letter has the decision and no reviewer name
+PASS author comments are labelled Reviewer N
+PASS update after the decision -> This paper can no longer be changed.
+PASS walkthrough finished
