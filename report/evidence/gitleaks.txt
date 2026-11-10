@@ -5,3 +5,5 @@ Command: gitleaks detect --source . --log-opts=--all
 First scan, after the v4-testing commit and before the report files were added: 5 commits, no leaks found.
 
 A second scan is appended after the report commit, because the README names the classroom demo password on purpose.
+
+Second scan, after the report commit: no leaks found.
