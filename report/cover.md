@@ -4,11 +4,9 @@ DACS3203, Fall 2026
 
 Conference Paper Submission System
 
-Moneer Skaik
+Moneer Skaik, 60314058
 
-Khalil Zaqout
-
-Student IDs: not requested by the brief
+Khalil Zakout, 60314057
 
 Desktop track: Java 21, Maven, Swing, PostgreSQL, JDBC PreparedStatement, Bouncy Castle Argon2id, JDK AES-GCM and HMAC.
 

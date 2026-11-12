@@ -1,6 +1,6 @@
 # What we did
 
-ConfTrack, DACS3203 Fall 2026. Moneer Skaik and Khalil Zaqout.
+ConfTrack, DACS3203 Fall 2026. Moneer Skaik, 60314058, and Khalil Zakout, 60314057.
 
 This note is for the interview. It describes only behaviour that is in the code under `docs/conference-submission/app`.
 
@@ -68,4 +68,8 @@ Speak from the files, in this order if the examiner asks for your part.
 
 **Can the reviewer see the author if the window is changed?** No. The SQL for that list does not select the author. The window only has the fields the DAO returned.
 
-**What is still open?** Student IDs were not in the brief, so they are blank. Another group has not reviewed this code yet. The local git history has tags `v1-requirements` through `v5-final` and was not pushed. The private GitHub repository, with the instructor invited, still has to be created by the students. The Pages file did not keep this project's difficulty tag. ZAP was not run because this is the desktop track, not the HTTPS server track. OWASP Dependency-Check could not finish: the NVD API returned HTTP 524, so there is no CVE verdict.
+**Student IDs.** Moneer Skaik is 60314058. Khalil Zakout is 60314057. The family name is Zakout.
+
+**CVE scan.** It finished. OSV-Scanner 2.2.3 on 13 November 2026 found 12 vulnerabilities in the first pins (postgresql 42.7.5, Bouncy Castle 1.79, Logback 1.5.16). The pom now uses postgresql 42.7.12, Bouncy Castle 1.85, and Logback 1.5.34. A second run of the same scanner on that pom reported no issues. OWASP Dependency-Check 12.1.1 was run twice on 13 November 2026. Both runs stopped because the NVD API returned HTTP 524, so that tool never produced a CVE list. The log is `report/evidence/dependency-check-nvd.txt`. The OSV summary is `report/evidence/osv-summary.txt`.
+
+**What is still open?** Another group has not reviewed this code yet. The private repository is https://github.com/moneer95/conference-paper-submission-system. The keystore and the database password stay out of git. The Pages file did not keep this project's difficulty tag. ZAP was not run because this is the desktop track, not the HTTPS server track. The students still invite the instructor if that invite is not already on the repository.

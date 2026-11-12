@@ -2,7 +2,7 @@
 
 DACS3203, Fall 2026. ConfTrack.
 
-Moneer Skaik and Khalil Zaqout.
+Moneer Skaik, 60314058, and Khalil Zakout, 60314057.
 
 Results below are from this machine on 13 November 2026. `mvn test` reported 14 tests, 0 failures, 0 errors.
 
@@ -79,7 +79,28 @@ Semgrep was not available as a package on this machine, and a full ruleset downl
 
 ## Dependencies and secrets
 
-Dependency versions are pinned in `app/pom.xml`: PostgreSQL JDBC 42.7.5, Bouncy Castle 1.79, SLF4J 2.0.16, Logback 1.5.16, JUnit 5.11.4. OWASP Dependency-Check 12.1.1 was run. The NVD API returned HTTP 524 while updating its database, so the scan stopped before it could name any CVE. `report/evidence/dependency-check-nvd.txt` is that failure. This report does not claim a clean dependency list.
+Dependency versions in `app/pom.xml` are PostgreSQL JDBC 42.7.12, Bouncy Castle 1.85, SLF4J 2.0.16, Logback 1.5.34, and JUnit 5.11.4.
+
+OWASP Dependency-Check 12.1.1 was run on 13 November 2026. The NVD API returned HTTP 524, so that tool produced no CVE list. The retry is recorded in `report/evidence/dependency-check-nvd.txt`. The verdict below is from OSV-Scanner 2.2.3, which queried the live OSV database the same day.
+
+The first scan, of postgresql 42.7.5, bcprov-jdk18on 1.79, and logback 1.5.16, found 12 vulnerabilities in 3 packages. Every one is listed in `report/evidence/osv-summary.txt`:
+
+| CVE | Package | CVSS | Fixed in |
+| --- | --- | --- | --- |
+| CVE-2025-11226 | logback-core 1.5.16 | 5.9 | 1.5.19 |
+| CVE-2026-10532 | logback-core 1.5.16 | 2.9 | 1.5.34 |
+| CVE-2026-9828 | logback-core 1.5.16 | 1.2 | 1.5.33 |
+| CVE-2026-1225 | logback-core 1.5.16 | 1.8 | 1.5.25 |
+| CVE-2025-14813 | bcprov-jdk18on 1.79 | 9.3 | 1.80.2 |
+| CVE-2026-8763 | bcprov-jdk18on 1.79 | 9.3 | 1.85 |
+| CVE-2026-0636 | bcprov-jdk18on 1.79 | 6.5 | 1.80.2 |
+| CVE-2026-5598 | bcprov-jdk18on 1.79 | 8.9 | 1.80.2 |
+| CVE-2026-13506 | bcprov-jdk18on 1.79 | 8.7 | 1.85 |
+| CVE-2026-42198 | postgresql 42.7.5 | 7.5 | 42.7.11 |
+| CVE-2025-49146 | postgresql 42.7.5 | 8.2 | 42.7.7 |
+| CVE-2026-54291 | postgresql 42.7.5 | 8.2 | 42.7.12 |
+
+The pom was moved to the highest fixed version of each of those three libraries. The second OSV-Scanner run on that pom reported no issues. `mvn test` after that change passed: 14 tests, 0 failures.
 
 Gitleaks 8.24.2 scanned the git history (`--log-opts=--all`). The scan of the code commits reported no leaks. The database password, the keystore password, the keystore file, and `chair-totp.txt` are gitignored. The demo password `lantern-harbour-maple` is in `Seed` and in the README on purpose. It is a classroom password, not a database credential. The scan output is `report/evidence/gitleaks.txt`.
 

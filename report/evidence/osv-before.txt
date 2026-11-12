@@ -1,0 +1,20 @@
+Total 3 packages affected by 12 known vulnerabilities (2 Critical, 5 High, 2 Medium, 3 Low, 0 Unknown) from 1 ecosystem.
+12 vulnerabilities can be fixed.
+
+
++-------------------------------------+------+-----------+---------------------------------+---------+---------------+---------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                         | VERSION | FIXED VERSION | SOURCE  |
++-------------------------------------+------+-----------+---------------------------------+---------+---------------+---------+
+| https://osv.dev/GHSA-25qh-j22f-pwp8 | 5.9  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.19        | pom.xml |
+| https://osv.dev/GHSA-jhq6-gfmj-v8fx | 2.9  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.34        | pom.xml |
+| https://osv.dev/GHSA-p47f-322f-whfh | 1.2  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.33        | pom.xml |
+| https://osv.dev/GHSA-qqpg-mvqg-649v | 1.8  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.25        | pom.xml |
+| https://osv.dev/GHSA-574f-3g2m-x479 | 9.3  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.80.2        | pom.xml |
+| https://osv.dev/GHSA-9pwp-9qqc-pr26 | 9.3  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.85          | pom.xml |
+| https://osv.dev/GHSA-c3fc-8qff-9hwx | 6.5  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.80.2        | pom.xml |
+| https://osv.dev/GHSA-p93r-85wp-75v3 | 8.9  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.80.2        | pom.xml |
+| https://osv.dev/GHSA-qp49-qgx5-5m26 | 8.7  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.85          | pom.xml |
+| https://osv.dev/GHSA-98qh-xjc8-98pq | 7.5  | Maven     | org.postgresql:postgresql       | 42.7.5  | 42.7.11       | pom.xml |
+| https://osv.dev/GHSA-hq9p-pm7w-8p54 | 8.2  | Maven     | org.postgresql:postgresql       | 42.7.5  | 42.7.7        | pom.xml |
+| https://osv.dev/GHSA-j92g-9f8w-j867 | 8.2  | Maven     | org.postgresql:postgresql       | 42.7.5  | 42.7.12       | pom.xml |
++-------------------------------------+------+-----------+---------------------------------+---------+---------------+---------+

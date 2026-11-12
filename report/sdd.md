@@ -2,7 +2,7 @@
 
 DACS3203, Fall 2026
 
-Moneer Skaik and Khalil Zaqout
+Moneer Skaik, 60314058, and Khalil Zakout, 60314057
 
 ## 1. Architecture
 
