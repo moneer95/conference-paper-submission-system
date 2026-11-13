@@ -1,0 +1,62 @@
+OSV-Scanner 2.2.3
+Date: 13 November 2026
+Database: OSV (queried live by the scanner)
+Project: app/pom.xml
+
+First scan, pins postgresql 42.7.5, bcprov-jdk18on 1.79, logback-classic 1.5.16.
+Result: 3 packages, 12 vulnerabilities (2 Critical, 5 High, 2 Medium, 3 Low).
+
+CVE-2025-11226  GHSA-25qh-j22f-pwp8  logback-core 1.5.16  CVSS 5.9  fixed in 1.5.19
+    Arbitrary code execution through file processing.
+CVE-2026-10532  GHSA-jhq6-gfmj-v8fx  logback-core 1.5.16  CVSS 2.9  fixed in 1.5.34
+    Object injection through HardenedObjectInputStream modules.
+CVE-2026-9828   GHSA-p47f-322f-whfh  logback-core 1.5.16  CVSS 1.2  fixed in 1.5.33
+    Deserialization of untrusted data.
+CVE-2026-1225   GHSA-qqpg-mvqg-649v  logback-core 1.5.16  CVSS 1.8  fixed in 1.5.25
+    An attacker can instantiate classes already on the classpath.
+CVE-2025-14813  GHSA-574f-3g2m-x479  bcprov-jdk18on 1.79  CVSS 9.3  fixed in 1.80.2
+    GOST 28147 CTR mode reuses the keystream after 255 blocks.
+CVE-2026-8763   GHSA-9pwp-9qqc-pr26  bcprov-jdk18on 1.79  CVSS 9.3  fixed in 1.85
+    Name constraints bypass via a trailing dot in an rfc822Name or URI.
+CVE-2026-0636   GHSA-c3fc-8qff-9hwx  bcprov-jdk18on 1.79  CVSS 6.5  fixed in 1.80.2
+    LDAP injection.
+CVE-2026-5598   GHSA-p93r-85wp-75v3  bcprov-jdk18on 1.79  CVSS 8.9  fixed in 1.80.2
+    Covert timing channel.
+CVE-2026-13506  GHSA-qp49-qgx5-5m26  bcprov-jdk18on 1.79  CVSS 8.7  fixed in 1.85
+    Lazy ASN.1 sequence forcing resets the nesting-depth guard.
+CVE-2026-42198  GHSA-98qh-xjc8-98pq  postgresql 42.7.5  CVSS 7.5  fixed in 42.7.11
+    Unbounded PBKDF2 iterations in SCRAM authentication can exhaust CPU.
+CVE-2025-49146  GHSA-hq9p-pm7w-8p54  postgresql 42.7.5  CVSS 8.2  fixed in 42.7.7
+    Client can fall back to insecure authentication when channelBinding=require.
+CVE-2026-54291  GHSA-j92g-9f8w-j867  postgresql 42.7.5  CVSS 8.2  fixed in 42.7.12
+    Silent channel-binding downgrade via an unsupported certificate algorithm.
+
+The pom was then set to postgresql 42.7.12, bcprov-jdk18on 1.85, and logback-classic 1.5.34.
+Second scan of that pom: no issues found. Exit code 0.
+
+Scanner table from the first scan:
+
+Total 3 packages affected by 12 known vulnerabilities (2 Critical, 5 High, 2 Medium, 3 Low, 0 Unknown) from 1 ecosystem.
+12 vulnerabilities can be fixed.
+
+
++-------------------------------------+------+-----------+---------------------------------+---------+---------------+---------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                         | VERSION | FIXED VERSION | SOURCE  |
++-------------------------------------+------+-----------+---------------------------------+---------+---------------+---------+
+| https://osv.dev/GHSA-25qh-j22f-pwp8 | 5.9  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.19        | pom.xml |
+| https://osv.dev/GHSA-jhq6-gfmj-v8fx | 2.9  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.34        | pom.xml |
+| https://osv.dev/GHSA-p47f-322f-whfh | 1.2  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.33        | pom.xml |
+| https://osv.dev/GHSA-qqpg-mvqg-649v | 1.8  | Maven     | ch.qos.logback:logback-core     | 1.5.16  | 1.5.25        | pom.xml |
+| https://osv.dev/GHSA-574f-3g2m-x479 | 9.3  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.80.2        | pom.xml |
+| https://osv.dev/GHSA-9pwp-9qqc-pr26 | 9.3  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.85          | pom.xml |
+| https://osv.dev/GHSA-c3fc-8qff-9hwx | 6.5  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.80.2        | pom.xml |
+| https://osv.dev/GHSA-p93r-85wp-75v3 | 8.9  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.80.2        | pom.xml |
+| https://osv.dev/GHSA-qp49-qgx5-5m26 | 8.7  | Maven     | org.bouncycastle:bcprov-jdk18on | 1.79    | 1.85          | pom.xml |
+| https://osv.dev/GHSA-98qh-xjc8-98pq | 7.5  | Maven     | org.postgresql:postgresql       | 42.7.5  | 42.7.11       | pom.xml |
+| https://osv.dev/GHSA-hq9p-pm7w-8p54 | 8.2  | Maven     | org.postgresql:postgresql       | 42.7.5  | 42.7.7        | pom.xml |
+| https://osv.dev/GHSA-j92g-9f8w-j867 | 8.2  | Maven     | org.postgresql:postgresql       | 42.7.5  | 42.7.12       | pom.xml |
++-------------------------------------+------+-----------+---------------------------------+---------+---------------+---------+
+
+Scanner table from the second scan:
+
+No issues found

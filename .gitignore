@@ -4,3 +4,4 @@ app/secrets/*.p12
 app/target/
 app/dependency-check-report.*
 **/*.log
+report/ConfTrack-DACS3203.pdf

@@ -2,9 +2,7 @@
 
 DACS3203, Fall 2026
 
-Moneer Skaik and Khalil Zaqout
-
-Student IDs: left blank. The brief does not ask for them on the cover.
+Moneer Skaik, 60314058, and Khalil Zakout, 60314057.
 
 Project: Conference Paper Submission System. Product name: ConfTrack. Conference: DACS Secure Systems 2026. Submission deadline stored in the database: 15 December 2026, 23:59 Asia/Qatar.
 

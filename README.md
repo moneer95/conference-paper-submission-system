@@ -1,6 +1,6 @@
 # ConfTrack
 
-DACS3203, Fall 2026. Moneer Skaik and Khalil Zaqout.
+DACS3203, Fall 2026. Moneer Skaik, 60314058, and Khalil Zakout, 60314057.
 
 ConfTrack is a desktop application for one conference. An author submits a PDF. The chair assigns reviewers. Reviewers score the paper without seeing the authors. The chair records ACCEPT or REJECT. The author reads a letter that does not name the reviewers.
 
