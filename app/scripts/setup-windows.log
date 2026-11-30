@@ -1,0 +1,68 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130102530
+Username: KHALIL-ZAKOUT\Pc
+RunAs User: KHALIL-ZAKOUT\Pc
+Configuration Name: 
+Machine: KHALIL-ZAKOUT (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Pc\Desktop\Mueen Project\conference-paper-submission-system\app\scripts\setup-windows.ps1
+Process ID: 20948
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Using C:\Program Files\PostgreSQL\16\bin\psql.exe
+Found PostgreSQL 16.16 on port 5432
+ pg_terminate_backend
+----------------------
+(0 rows)
+
+DROP DATABASE
+DROP ROLE
+CREATE ROLE
+CREATE DATABASE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 1
+REVOKE
+GRANT
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+Demo accounts loaded. Chair authenticator URI is in secrets/chair-totp.txt
+
+SETUP OK: ConfTrack is ready on PostgreSQL 16.16, port 5432.
+Run the tests:      scripts\run-tests.cmd
+Start the app:      mvn -q -DskipTests exec:java
+Chair code:         mvn -q -DskipTests exec:java -Dexec.args=totp
+Phone setup key:    first line of secrets\chair-totp.txt (it changes every time this script runs)
+**********************
+Windows PowerShell transcript end
+End time: 20261130102556
+**********************
